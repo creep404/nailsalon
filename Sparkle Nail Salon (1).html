@@ -1,0 +1,1221 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Sparkle Nail Salon</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Pacifico&display=swap">
+<style>
+/* Layout: toy-like "sticker pop" salon — chunky plum outlines, candy fills, one neon sign as the hero. Single bright look on purpose. */
+:root{
+  --bubble:#ff3d9a; --bubble-deep:#d4167a; --lilac:#b886ff; --aqua:#35dccf; --lemon:#ffe45c;
+  --plum:#2b0d3e; --ink:#3d1452; --blush:#fff3f9; --card:#ffffff; --soft:#ffe3f1; --muted:#7a4f8f;
+  --night:#1b0a2b; --night-ink:#f3dcff;
+  --font-ui:"Fredoka","Baloo 2",ui-rounded,system-ui,sans-serif;
+  --font-neon:"Pacifico","Brush Script MT","Segoe Script",cursive;
+  color-scheme: light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{min-height:100%}
+body{
+  margin:0; color:var(--ink); font-family:var(--font-ui); font-size:16px;
+  background-color:var(--blush);
+  background-image:
+    radial-gradient(circle at 8% 6%, rgba(255,61,154,.22), transparent 38%),
+    radial-gradient(circle at 92% 18%, rgba(53,220,207,.22), transparent 36%),
+    radial-gradient(circle at 50% 105%, rgba(184,134,255,.30), transparent 50%),
+    conic-gradient(from 45deg, #ffe7f3 25%, #fff6fb 0 50%, #ffe7f3 0 75%, #fff6fb 0);
+  background-size:auto,auto,auto,46px 46px;
+}
+button{font:inherit;color:inherit}
+button:focus-visible{outline:3px solid var(--aqua);outline-offset:3px}
+.app{max-width:1200px;margin:0 auto;padding-block:14px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+.chunky{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  min-height:44px;padding:6px 14px;border:3px solid var(--plum);border-radius:16px;
+  background:var(--card);box-shadow:0 4px 0 var(--plum);font-weight:600;cursor:pointer;
+  transition:transform .08s, box-shadow .08s, background .15s;
+}
+.chunky:active{transform:translateY(3px);box-shadow:0 1px 0 var(--plum)}
+.chunky svg{width:20px;height:20px;flex:none}
+.chunky.on{background:var(--bubble);color:#fff}
+.chunky[disabled]{opacity:.45;cursor:default}
+.chunky.pink{background:var(--bubble);color:#fff}
+.chunky.aqua{background:var(--aqua)}
+
+/* top bar */
+.topbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:6px}
+.topbar .grp{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.topbar>.grp:first-child{order:0}.topbar>.grp:last-child{order:1}
+.topbar .sign{order:2;flex-basis:100%}
+@media (min-width:1180px){
+  .topbar{flex-wrap:nowrap}
+  .topbar>.grp{flex:1 1 0}.topbar>.grp:last-child{order:2;justify-content:flex-end}
+  .topbar .sign{order:1;flex:0 1 auto;margin-block:4px 14px}
+}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:6px 6px 6px 14px;border:3px solid var(--plum);border-radius:999px;background:var(--lemon);font-weight:600;box-shadow:0 3px 0 var(--plum)}
+.chip button{border:0;background:var(--plum);color:#fff;border-radius:999px;padding:4px 12px;font-weight:600;cursor:pointer;font-size:14px}
+
+/* neon sign */
+.sign{display:flex;justify-content:center;margin-block:10px 22px}
+.sign-board{
+  position:relative;max-width:100%;
+  background:radial-gradient(ellipse at 50% 0%, #4d1c6b, #22082f 72%);
+  border-radius:30px;padding:30px clamp(18px,4vw,44px);border:4px solid #14031d;
+  box-shadow:0 0 0 3px #6ff6ec, 0 0 20px 4px rgba(111,246,236,.65), 0 10px 0 #14031d, 0 20px 34px rgba(43,13,62,.35);
+}
+.sign-text{
+  display:block;text-align:center;text-wrap:balance;font-family:var(--font-neon);
+  font-size:clamp(26px,6.4vw,60px);line-height:1.25;color:#ffe3f3;
+  text-shadow:0 0 3px #fff,0 0 10px #ff3d9a,0 0 22px #ff3d9a,0 0 44px #ff1f8f;
+}
+.sign.on .sign-text{animation:flickerOn 1.4s ease-out both, hum 7s 1.6s infinite}
+.bulbs{position:absolute;left:22px;right:22px;display:flex;justify-content:space-between;pointer-events:none}
+.bulbs.top{top:9px}.bulbs.bot{bottom:9px}
+.bulb{width:9px;height:9px;border-radius:50%;background:var(--lemon);box-shadow:0 0 8px var(--lemon)}
+.bulb:nth-child(3n+2){background:#ff8fd0;box-shadow:0 0 8px #ff8fd0}
+.bulb:nth-child(3n){background:#7ff7ee;box-shadow:0 0 8px #7ff7ee}
+.sign.on .bulb{animation:blink 1.2s infinite}
+.sign.on .bulb:nth-child(even){animation-delay:.6s}
+.sign.compact{margin-block:4px 16px}
+.sign.compact .sign-board{padding:24px clamp(16px,3vw,34px)}
+.sign.compact .sign-text{font-size:clamp(22px,4.4vw,40px)}
+@keyframes flickerOn{0%{opacity:.1}7%{opacity:1}10%{opacity:.15}17%{opacity:1}21%{opacity:.3}28%,100%{opacity:1}}
+@keyframes hum{0%,95%,100%{opacity:1}96%{opacity:.55}97%{opacity:1}98.5%{opacity:.7}}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:.35}}
+
+/* pick screen */
+.eyebrow{margin:18px 0 4px;text-align:center;font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:13px;color:var(--bubble-deep)}
+.pick-title{margin:0 0 26px;text-align:center;font-size:clamp(28px,5vw,46px);line-height:1.1;text-wrap:balance;color:var(--plum);font-weight:700}
+.pick-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:22px;max-width:680px;margin:0 auto}
+.pick-card{
+  position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;padding:26px 18px 22px;
+  border:4px solid var(--plum);border-radius:30px;cursor:pointer;
+  background:linear-gradient(160deg,var(--c1),var(--c2));box-shadow:0 8px 0 var(--plum);
+  transition:transform .15s, box-shadow .15s;
+}
+.pick-card:hover{transform:translateY(-4px) rotate(-1deg);box-shadow:0 12px 0 var(--plum)}
+.pick-card:active{transform:translateY(5px);box-shadow:0 3px 0 var(--plum)}
+.pick-name{font-family:var(--font-neon);font-size:clamp(40px,7vw,56px);line-height:1.3;color:#fff;text-shadow:0 3px 0 var(--plum)}
+.pick-sub{font-weight:600;background:#fff;border:3px solid var(--plum);border-radius:999px;padding:4px 14px;font-size:15px}
+.big-bottle{display:flex;flex-direction:column;align-items:center}
+.big-bottle .cap{width:30px;height:34px;border:3px solid var(--plum);border-bottom:0;border-radius:8px 8px 3px 3px;background:linear-gradient(90deg,#3a1a4f,#8b5aa6 45%,#3a1a4f)}
+.big-bottle .glass{position:relative;width:76px;height:76px;border:4px solid var(--plum);border-radius:22px 22px 26px 26px;background:var(--glass);box-shadow:inset -8px -6px 0 rgba(0,0,0,.12)}
+.big-bottle .glass::after{content:"";position:absolute;left:11px;top:9px;width:10px;height:34px;border-radius:6px;background:rgba(255,255,255,.65)}
+.sparkle-deco{position:absolute;font-size:22px;color:#fff;text-shadow:0 2px 0 var(--plum)}
+
+/* skin screen */
+.step-title{margin:0 0 6px;text-align:center;font-size:clamp(24px,4vw,34px);font-weight:700;color:var(--plum);text-wrap:balance}
+.step-sub{margin:0 0 22px;text-align:center;color:var(--muted);font-weight:500}
+.skin-row{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;max-width:640px;margin:0 auto}
+.skin{
+  width:68px;height:68px;border-radius:50%;border:4px solid var(--plum);cursor:pointer;
+  background:radial-gradient(circle at 32% 30%, rgba(255,255,255,.55), transparent 42%), var(--tone);
+  box-shadow:0 5px 0 var(--plum);transition:transform .12s;
+}
+.skin:hover{transform:translateY(-3px) scale(1.06)}
+.skin:active{transform:translateY(3px)}
+
+/* salon */
+.salon{max-width:760px;margin:0 auto}
+.menubar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:12px}
+.menubtn{font-size:17px;min-height:52px;padding:6px 16px 6px 10px;border-radius:18px}
+.menubtn .swatch{display:block;width:22px;height:30px;border:2.5px solid var(--plum);border-radius:8px 8px 10px 10px;background:var(--glass)}
+.menubtn canvas{width:28px;height:28px}
+.menubtn .emo{font-size:24px;line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.menubtn.on{background:var(--lemon);color:var(--ink)}
+.stage.dark .menubtn.on{background:#7a3fb0;color:#fff}
+.card{background:var(--card);border:3px solid var(--plum);border-radius:26px;box-shadow:0 8px 0 var(--plum);padding:14px;min-width:0}
+.stage{transition:background .3s}
+.stage.dark{background:var(--night);color:var(--night-ink)}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin-bottom:12px}
+.seg{display:inline-flex;border:3px solid var(--plum);border-radius:16px;overflow:hidden;box-shadow:0 4px 0 var(--plum);background:var(--card)}
+.seg button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:52px;min-height:44px;padding:4px 8px;border:0;border-right:2px solid var(--plum);background:transparent;cursor:pointer;font-size:11px;font-weight:600;color:var(--ink)}
+.seg button:last-child{border-right:0}
+.seg button.on{background:var(--lemon)}
+.seg .dot{display:block;border-radius:50%;background:var(--bubble);border:2px solid var(--plum)}
+.seg .nail-ic{display:block;width:12px;height:16px;border-radius:7px 7px 4px 4px;background:var(--bubble);border:2px solid var(--plum)}
+.nailnav{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin-top:12px}
+.fingers{display:flex;flex-wrap:wrap;justify-content:center;gap:5px}
+.fbtn{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:50px;border:3px solid transparent;border-radius:14px;background:var(--soft);padding:4px 4px 3px;cursor:pointer;font-size:11px;font-weight:600;color:var(--ink)}
+.fbtn canvas{width:26px;height:38px}
+.fbtn .hand-ic{display:block;width:26px;height:38px}
+.fbtn:hover{border-color:var(--lilac)}
+.fbtn.cur{border-color:var(--bubble);background:#fff;box-shadow:0 3px 0 var(--bubble-deep)}
+.stage.dark .fbtn{background:#2e1645;color:var(--night-ink)}
+.stage.dark .fbtn.cur{background:#4a2370}
+.navarrow{padding:6px 10px}
+.nextbtn{font-size:17px;padding:8px 18px}
+.canvas-wrap{position:relative;aspect-ratio:600/760;width:min(100%, calc(60vh * 600 / 760));max-width:100%;margin:0 auto;border:3px solid var(--plum);border-radius:20px;overflow:hidden;background:#ffe6f2}
+#cv{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.status{margin:12px 0 0;text-align:center;font-weight:600;font-size:15px;min-height:1.4em}
+.stage.dark .chunky,.stage.dark .seg{background:#2e1645;color:var(--night-ink);border-color:#0c0313}
+.stage.dark .seg button{color:var(--night-ink)}
+.stage.dark .seg button.on{background:#5b2a85}
+.stage.dark .chunky.on{background:var(--bubble)}
+
+.picker{position:fixed;inset:0;z-index:40;display:none;align-items:flex-end;justify-content:center}
+.picker.open{display:flex}
+@media (min-width:720px){.picker{align-items:center;padding:20px}}
+.picker-back{position:absolute;inset:0;background:rgba(43,13,62,.5)}
+.panel{position:relative;display:flex;flex-direction:column;gap:12px;width:min(100%,580px);max-height:min(80vh,720px);overflow:hidden;animation:popIn .22s ease-out;padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+@media (max-width:719px){.panel{border-radius:26px 26px 0 0;border-bottom:0;box-shadow:0 -6px 0 rgba(43,13,62,.25)}}
+.panel-head{display:flex;align-items:center;gap:8px}
+.panel-head .tabs{flex:1;min-width:0}
+.xbtn{flex:none;width:44px;height:44px;border:3px solid var(--plum);border-radius:50%;background:var(--card);box-shadow:0 3px 0 var(--plum);font-size:22px;font-weight:700;line-height:1;cursor:pointer}
+.tab-body{flex:1}
+@keyframes popIn{from{transform:translateY(40px) scale(.97);opacity:.3}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.panel{animation:none}}
+/* phones: keep the tools compact so the nail stays on screen */
+@media (max-width:599px){
+  .tlbl{display:none}
+  .topbar .chunky{padding:6px 10px}
+  .stage{padding:10px}
+  .menubar{flex-wrap:nowrap;gap:6px;margin-bottom:8px}
+  .menubtn{flex:1 1 0;min-width:0;font-size:14px;min-height:46px;padding:4px 5px;gap:4px;overflow:hidden}
+  .menubtn .swatch{width:16px;height:24px}
+  .menubtn canvas{width:22px;height:22px}
+  .menubtn .emo{font-size:19px}
+  .toolbar{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding:2px 2px 8px;margin-bottom:6px;scrollbar-width:none}
+  .toolbar::-webkit-scrollbar{display:none}
+  .toolbar>*{flex:none}
+  .canvas-wrap{width:min(100%, calc((100vh - 330px) * 600 / 760))}
+  .fbtn{min-width:44px;padding:3px 2px}
+  .sign.compact{margin-block:2px 10px}
+}
+/* tablet / desktop: game-style side rails */
+@media (min-width:900px) and (min-height:560px){
+  .app{max-width:1440px}
+  .salon{max-width:none;display:grid;grid-template-columns:minmax(290px,370px) minmax(0,1fr);gap:18px;align-items:stretch}
+  .picker,.picker.open{position:relative;inset:auto;z-index:auto;display:block;padding:0;min-height:420px}
+  .picker-back,.xbtn,.menubar{display:none}
+  .panel,.panel{position:absolute;inset:0;width:auto;max-height:none;animation:none;border-radius:26px;border-bottom:3px solid var(--plum);box-shadow:0 8px 0 var(--plum);padding-bottom:14px}
+  .stage{display:grid;grid-template-columns:minmax(0,1fr) 168px;grid-template-areas:"canvas tools" "status tools" "nav tools";column-gap:16px;align-content:start}
+  .stage .toolbar{grid-area:tools;flex-direction:column;flex-wrap:nowrap;align-items:stretch;justify-content:flex-start;gap:10px;margin:0}
+  .stage .toolbar .chunky{justify-content:flex-start}
+  .stage .seg{flex-direction:column}
+  .stage .seg button{flex-direction:row;justify-content:flex-start;gap:10px;font-size:14px;min-height:42px;padding:4px 12px;border-right:0;border-bottom:2px solid var(--plum)}
+  .stage .seg button:last-child{border-bottom:0}
+  .stage .seg .dot,.stage .seg .nail-ic{flex:none}
+  .canvas-wrap{grid-area:canvas;width:min(100%, calc((100vh - 330px) * 600 / 760), 640px)}
+  .status{grid-area:status}
+  .nailnav{grid-area:nav}
+}
+@media (min-width:900px) and (min-height:560px) and (min-width:1180px){
+  .canvas-wrap{width:min(100%, calc((100vh - 300px) * 600 / 760), 680px)}
+}
+.tabs{display:flex;gap:6px;background:var(--soft);border:3px solid var(--plum);border-radius:18px;padding:5px}
+.tab{flex:1;border:0;background:transparent;border-radius:12px;padding:9px 6px;font-weight:700;cursor:pointer;font-size:15px}
+.tab[aria-selected="true"]{background:var(--bubble);color:#fff;box-shadow:inset 0 -3px 0 var(--bubble-deep)}
+.tab-body{overflow-y:auto;min-height:0;padding:2px 4px 8px}
+.tray-title{display:flex;align-items:baseline;gap:8px;margin:14px 0 6px;font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--bubble-deep)}
+.tray-title:first-child{margin-top:4px}
+.tray-title small{font-size:12px;letter-spacing:0;text-transform:none;font-weight:500;color:var(--muted)}
+.tray{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:4px 2px}
+.bottle{display:flex;flex-direction:column;align-items:center;gap:0;padding:6px 2px;border:0;background:none;border-radius:14px;cursor:pointer}
+.bottle .cap{width:16px;height:15px;border:2.5px solid var(--plum);border-bottom:0;border-radius:4px 4px 2px 2px;background:linear-gradient(90deg,#3a1a4f,#8b5aa6 45%,#3a1a4f)}
+.bottle .glass{position:relative;width:38px;height:38px;border:3px solid var(--plum);border-radius:12px 12px 14px 14px;background:var(--glass);box-shadow:inset -5px -4px 0 rgba(0,0,0,.12), 0 3px 0 var(--plum);transition:transform .12s}
+.bottle .glass::after{content:"";position:absolute;left:5px;top:5px;width:5px;height:16px;border-radius:4px;background:rgba(255,255,255,.65)}
+.bottle.glowy .glass{box-shadow:inset -5px -4px 0 rgba(0,0,0,.12), 0 3px 0 var(--plum), 0 0 14px 3px var(--glowc)}
+.bottle .lbl{margin-top:7px;font-size:11.5px;font-weight:600;line-height:1.15;text-align:center;max-width:66px}
+.bottle:hover .glass{transform:translateY(-3px) rotate(-4deg)}
+.bottle.sel .glass{transform:translateY(-4px);outline:3px solid var(--bubble);outline-offset:3px}
+.bottle.sel .lbl{color:var(--bubble-deep)}
+
+.gem-tray{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}
+.gem,.stk{display:flex;align-items:center;justify-content:center;aspect-ratio:1;border:2px solid transparent;border-radius:12px;background:var(--soft);cursor:pointer;padding:0}
+.gem canvas{width:80%;height:80%}
+.gem:hover,.stk:hover{border-color:var(--lilac)}
+.gem.sel,.stk.sel{border-color:var(--bubble);background:#fff;box-shadow:0 0 0 2px var(--bubble)}
+.stk-tray{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:6px}
+.stk{font-size:28px;line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.hint{margin:10px 0 0;font-size:13.5px;color:var(--muted);font-weight:500;line-height:1.4}
+
+/* modal + toast */
+.modal{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:rgba(43,13,62,.62);padding:20px max(16px,env(safe-area-inset-left,0px)) 20px max(16px,env(safe-area-inset-right,0px))}
+.modal-card{background:var(--card);border:4px solid var(--plum);border-radius:28px;box-shadow:0 10px 0 var(--plum);padding:18px;max-width:440px;width:100%;max-height:100%;overflow:auto;text-align:center}
+.modal-card h3{margin:0 0 12px;font-family:var(--font-neon);font-weight:400;font-size:30px;color:var(--bubble-deep)}
+.modal-card img{display:block;max-width:100%;max-height:55vh;margin:0 auto;border:3px solid var(--plum);border-radius:16px}
+.modal-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+.modal-msg{margin:12px 0 0;font-size:14px;color:var(--muted);font-weight:500;min-height:1.2em}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:60;max-width:calc(100% - 32px);background:var(--plum);color:#fff;font-weight:600;padding:10px 18px;border-radius:999px;box-shadow:0 4px 0 #14031d;text-align:center}
+@media (prefers-reduced-motion:reduce){
+  .sign.on .sign-text,.sign.on .bulb{animation:none}
+  .pick-card,.bottle .glass,.skin{transition:none}
+}
+</style>
+
+<div class="app">
+  <div class="topbar" id="topbar" hidden>
+    <div class="grp">
+      <span class="chip">Playing as <b id="chipName">Addy</b><button id="changePlayer" type="button">Change</button></span>
+    </div>
+  <div class="sign" id="sign" hidden>
+    <div class="sign-board">
+      <div class="bulbs top" aria-hidden="true"></div>
+      <span class="sign-text" id="signText">✨Addy Nail Salon✨</span>
+      <div class="bulbs bot" aria-hidden="true"></div>
+    </div>
+  </div>
+    <div class="grp">
+      <button class="chunky on" id="musicBtn" type="button" aria-pressed="true" title="Background music">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span class="tlbl">Music</span>
+      </button>
+      <button class="chunky on" id="sfxBtn" type="button" aria-pressed="true" title="Sound effects">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg><span class="tlbl">Sounds</span>
+      </button>
+      <button class="chunky" id="newHand" type="button">New hand</button>
+    </div>
+  </div>
+
+  <!-- 1. pick player -->
+  <section id="scrPick">
+    <p class="eyebrow">Welcome to the salon</p>
+    <h1 class="pick-title">Who's getting their nails done today?</h1>
+    <div class="pick-cards">
+      <button class="pick-card" type="button" data-name="Addy" style="--c1:#ff3d9a;--c2:#ffb0dc">
+        <span class="sparkle-deco" style="left:22px;top:18px">✦</span>
+        <span class="sparkle-deco" style="right:26px;top:46px;font-size:16px">✦</span>
+        <span class="big-bottle" style="--glass:linear-gradient(180deg,#ff8fd0,#ff2e93)"><span class="cap"></span><span class="glass"></span></span>
+        <span class="pick-name">Addy</span>
+        <span class="pick-sub">I'm Addy!</span>
+      </button>
+      <button class="pick-card" type="button" data-name="Gabby" style="--c1:#8b4dff;--c2:#6ff0e5">
+        <span class="sparkle-deco" style="right:22px;top:18px">✦</span>
+        <span class="sparkle-deco" style="left:26px;top:50px;font-size:16px">✦</span>
+        <span class="big-bottle" style="--glass:linear-gradient(180deg,#7ff7ee,#8a5cff)"><span class="cap"></span><span class="glass"></span></span>
+        <span class="pick-name">Gabby</span>
+        <span class="pick-sub">I'm Gabby!</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- 2. skin tone -->
+  <section id="scrSkin" hidden>
+    <h2 class="step-title">Pick a skin color for the hand</h2>
+    <p class="step-sub">Your client is waiting at the table.</p>
+    <div class="skin-row" id="skinRow"></div>
+  </section>
+
+  <!-- 3. salon -->
+  <section id="scrSalon" hidden>
+    <div class="salon">
+<div class="picker" id="picker">
+      <div class="picker-back" id="pickerBack"></div>
+      <aside class="card panel" role="dialog" aria-label="Choose polish, jewels or stickers">
+        <div class="panel-head">
+        <div class="tabs" role="tablist">
+          <button class="tab" role="tab" aria-selected="true" data-tab="polish" type="button">Polish</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab="gems" type="button">Jewels</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab="stickers" type="button">Stickers</button>
+        </div>
+        <button class="xbtn" id="pickerClose" type="button" aria-label="Close menu">×</button>
+        </div>
+        <div class="tab-body" id="tab-polish"></div>
+        <div class="tab-body" id="tab-gems" hidden>
+          <div id="gemTrays"></div>
+          <p class="hint">Pick a jewel, then tap the nail to stick it on. Keep your finger down and drag to slide it into place. Fine, Medium and Big change the jewel size.</p>
+        </div>
+        <div class="tab-body" id="tab-stickers" hidden>
+          <div class="tray-title">Nail stickers</div>
+          <div class="stk-tray" id="stkTray"></div>
+          <p class="hint">Pick a sticker, then tap the nail to add it. Fine, Medium and Big change the sticker size.</p>
+        </div>
+      </aside>
+</div>
+      <div class="card stage" id="stage">
+        <div class="menubar">
+          <button class="chunky menubtn on" id="mPolish" type="button" aria-haspopup="dialog"><span class="swatch" id="mPolishSw"></span>Polish</button>
+          <button class="chunky menubtn" id="mGems" type="button" aria-haspopup="dialog"><canvas id="mGemsCv" width="56" height="56"></canvas>Jewels</button>
+          <button class="chunky menubtn" id="mStk" type="button" aria-haspopup="dialog"><span class="emo" id="mStkEmo">🦋</span>Stickers</button>
+        </div>
+        <div class="toolbar">
+          <div class="seg" role="group" aria-label="Applicator size">
+            <button type="button" data-size="0" title="Fine brush"><span class="dot" style="width:8px;height:8px"></span>Fine</button>
+            <button type="button" data-size="1" class="on" title="Medium brush"><span class="dot" style="width:13px;height:13px"></span>Medium</button>
+            <button type="button" data-size="2" title="Big brush"><span class="dot" style="width:19px;height:19px"></span>Big</button>
+            <button type="button" data-size="3" title="Whole nail at once"><span class="nail-ic"></span>Whole</button>
+          </div>
+          <button class="chunky" id="spongeBtn" type="button" title="Nail polish remover sponge">
+            <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="4" fill="#ffe45c" stroke="currentColor" stroke-width="2.2"/><circle cx="8" cy="10" r="1.3" fill="#d9a400"/><circle cx="14" cy="13" r="1.6" fill="#d9a400"/><circle cx="17" cy="9.5" r="1" fill="#d9a400"/><circle cx="9.5" cy="14.5" r="1" fill="#d9a400"/></svg>Sponge
+          </button>
+          <button class="chunky" id="backBtn" type="button" title="Undo last step" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg>Back
+          </button>
+          <button class="chunky" id="lightsBtn" type="button" title="Turn the lights off to see glow polish">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span id="lightsLbl">Lights off</span>
+          </button>
+          <button class="chunky pink" id="saveBtn" type="button" title="Save your design as a picture">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>Save picture
+          </button>
+        </div>
+        <div class="canvas-wrap"><canvas id="cv" aria-label="Close-up of the nail you are painting. Drag on the nail to paint it."></canvas></div>
+        <p class="status" id="status"></p>
+        <div class="nailnav">
+          <button class="chunky navarrow" id="prevBtn" type="button" aria-label="Previous nail">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <div class="fingers" id="fingers" role="group" aria-label="Choose a nail"></div>
+          <button class="chunky aqua nextbtn" id="nextBtn" type="button"><span id="nextLbl">Next nail</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</div>
+
+
+<div class="modal" id="saveModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="saveTitle">
+    <h3 id="saveTitle">Gorgeous!</h3>
+    <img id="saveImg" alt="Your nail design">
+    <div class="modal-row">
+      <button class="chunky pink" id="dlBtn" type="button">Download picture</button>
+      <button class="chunky" id="closeModal" type="button">Keep painting</button>
+    </div>
+    <p class="modal-msg" id="saveMsg"></p>
+  </div>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+(() => {
+'use strict';
+const $ = s => document.querySelector(s);
+const TAU = Math.PI * 2;
+const W = 600, H = 760, S = 1.5;
+const clamp01 = v => v < 0 ? 0 : v > 1 ? 1 : v;
+const rnd = (a, b) => a + Math.random() * (b - a);
+
+/* ---------- colour helpers ---------- */
+function hexRgb(h){ h = h.replace('#',''); if (h.length===3) h = h.split('').map(c=>c+c).join(''); const n = parseInt(h,16); return [n>>16&255, n>>8&255, n&255]; }
+function rgbHex(r,g,b){ return '#' + [r,g,b].map(v=>Math.round(Math.max(0,Math.min(255,v))).toString(16).padStart(2,'0')).join(''); }
+function mix(a,b,t){ const A=hexRgb(a), B=hexRgb(b); return rgbHex(A[0]+(B[0]-A[0])*t, A[1]+(B[1]-A[1])*t, A[2]+(B[2]-A[2])*t); }
+const lighten = (h,t) => mix(h,'#ffffff',t), darken = (h,t) => mix(h,'#000000',t);
+function ramp(cols, t){ if (cols.length===1) return cols[0]; const seg = (cols.length-1)*t, i = Math.min(cols.length-2, Math.floor(seg)); return mix(cols[i], cols[i+1], seg-i); }
+
+/* ---------- data ---------- */
+const SKINS = ['#ffe5d6','#f8d0b5','#efbb95','#dfa47b','#c78a5f','#a66c44','#7f5031','#573420'];
+const POLISH_GROUPS = [
+  { title:'Classics', items:[
+    {name:'Hot Pink', type:'solid', c:'#ff2e93'}, {name:'Bubblegum', type:'solid', c:'#ff95cb'},
+    {name:'Cherry', type:'solid', c:'#e0123b'}, {name:'Coral', type:'solid', c:'#ff6f61'},
+    {name:'Peach', type:'solid', c:'#ffb48c'}, {name:'Lemon', type:'solid', c:'#ffe14d'},
+    {name:'Mint', type:'solid', c:'#8ff0c4'}, {name:'Aqua', type:'solid', c:'#22d6df'},
+    {name:'Sky', type:'solid', c:'#7cc4ff'}, {name:'Lavender', type:'solid', c:'#c4a8ff'},
+    {name:'Grape', type:'solid', c:'#8a3ffc'}, {name:'Midnight', type:'solid', c:'#24123d'},
+    {name:'Snow', type:'solid', c:'#fdfbff'}, {name:'Nude', type:'solid', c:'#e7b9a1'} ]},
+  { title:'Rainbow', items:[
+    {name:'Rainbow', type:'rainbow', h0:0, s:95, l:60}, {name:'Pastel Rainbow', type:'rainbow', h0:0, s:95, l:80},
+    {name:'Neon Rainbow', type:'rainbow', h0:280, s:100, l:54} ]},
+  { title:'Ombre', note:'fades from tip to cuticle', items:[
+    {name:'Sunset', type:'ombre', c:['#ffb347','#ff3d8b']}, {name:'Mermaid', type:'ombre', c:['#2de2d6','#8a5cff']},
+    {name:'Cotton Candy', type:'ombre', c:['#9ad7ff','#ff9ad5']}, {name:'Berry', type:'ombre', c:['#d9b3ff','#d6167a']},
+    {name:'Peachy', type:'ombre', c:['#ff6f91','#ffe7a3']}, {name:'Galaxy', type:'ombre', c:['#ff5ec4','#6a2bd9','#1b0b3a']},
+    {name:'Unicorn', type:'ombre', c:['#a7f3ff','#c5b3ff','#ffd1f0']} ]},
+  { title:'Shiny', note:'glitter and chrome', items:[
+    {name:'Gold Glitter', type:'glitter', c:'#e9b93c'}, {name:'Silver Glitter', type:'glitter', c:'#c4c8d4'},
+    {name:'Pink Glitter', type:'glitter', c:'#ff62b0'}, {name:'Purple Glitter', type:'glitter', c:'#9a5cff'},
+    {name:'Rose Chrome', type:'chrome', c:'#ff7eb6'}, {name:'Silver Chrome', type:'chrome', c:'#c9d0db'},
+    {name:'Gold Chrome', type:'chrome', c:'#e8b64a'}, {name:'Holo', type:'holo', c:'#e6d4ff'} ]},
+  { title:'Glow in the dark', note:'turn the lights off!', items:[
+    {name:'Neon Lime', type:'glow', c:'#7dff3a', day:'#e3fbcf'}, {name:'Neon Pink', type:'glow', c:'#ff3df2', day:'#ffd9f8'},
+    {name:'Electric Blue', type:'glow', c:'#33d6ff', day:'#d6f5ff'}, {name:'Glow Yellow', type:'glow', c:'#fff23d', day:'#fffbd2'},
+    {name:'Neon Orange', type:'glow', c:'#ff8a1f', day:'#ffe4c8'}, {name:'Neon Violet', type:'glow', c:'#b14dff', day:'#efdcff'} ]}
+];
+let pid = 0;
+POLISH_GROUPS.forEach(g => g.items.forEach(p => {
+  p.id = 'p' + (pid++);
+  if (p.type==='glitter') p.sparks = ['#ffffff', lighten(p.c,.6), '#fff1a8', darken(p.c,.15)];
+  if (p.type==='holo') p.sparks = ['#ffffff','#b3f7ff','#ffc2ee','#fff6b3'];
+}));
+
+const GEM_SHAPES = [['round','Round'],['heart','Heart'],['star','Star'],['tear','Teardrop'],['square','Square'],['marquise','Diamond']];
+const GEM_COLORS = {crystal:'#dcf4ff', pink:'#ff79c0', ruby:'#e3103f', gold:'#f2c03a', emerald:'#19c37d', aqua:'#2fe0ea', sapphire:'#2f62ff', amethyst:'#a45cff'};
+const GEMC = {};
+for (const [k,b] of Object.entries(GEM_COLORS)) GEMC[k] = {base:b, light:lighten(b,.75), dark: k==='crystal' ? '#7aa3c8' : darken(b,.45)};
+const STICKERS = ['🦋','🌸','🌈','⭐','💖','🎀','🍓','🍒','🌙','🦄','🍭','🌺','✨','👑','🍦','🐱','🌼','💎','🍉','🐬','☀️','🧁','🌷','💜'];
+const EMOJI_FONT = '"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+
+const BRUSH_R = [2, 4.4, 8.5], SPONGE_R = [4, 8, 15], GEM_S = [3.8, 6, 9], STK_S = [11, 17, 26];
+const SIZE_NAMES = ['Fine','Medium','Big','Whole nail'];
+
+/* ---------- state ---------- */
+let player = 'Addy', skin = null, bare = '#ffd6e0';
+let mode = 'paint', polish = POLISH_GROUPS[0].items[0], size = 1;
+let gemSel = {shape:'heart', color:'pink'}, stkSel = STICKERS[0];
+let lightsOn = true, decos = [], history = [];
+let particles = [];
+let cur = -1;                       // -1 = whole-hand view, 0..4 = nail close-up
+let cam = {gx:300, gy:410, rot:0, z:.92}, tween = null;
+
+/* ---------- canvases ---------- */
+const L = 13; // nail layer resolution (pixels per hand unit)
+function mkScreen(){ const c = document.createElement('canvas'); c.width = W*S; c.height = H*S; const x = c.getContext('2d'); x.setTransform(S,0,0,S,0,0); return [c,x]; }
+const [bgC,bgX] = mkScreen();
+const cv = $('#cv'); cv.width = W*S; cv.height = H*S; const dx = cv.getContext('2d'); dx.setTransform(S,0,0,S,0,0);
+const hitX = document.createElement('canvas').getContext('2d');
+
+function clearLayer(x){ x.save(); x.setTransform(1,0,0,1,0,0); x.clearRect(0,0,x.canvas.width,x.canvas.height); x.restore(); }
+function blit(x, src){ x.save(); x.setTransform(1,0,0,1,0,0); x.clearRect(0,0,x.canvas.width,x.canvas.height); x.drawImage(src,0,0); x.restore(); }
+function copyOf(c){ const k = document.createElement('canvas'); k.width = c.width; k.height = c.height; k.getContext('2d').drawImage(c,0,0); return k; }
+
+function rrect(p,x,y,w,h,r){
+  const [tl,tr,br,bl] = Array.isArray(r) ? r : [r,r,r,r];
+  p.moveTo(x+tl,y); p.lineTo(x+w-tr,y); p.arcTo(x+w,y,x+w,y+tr,tr);
+  p.lineTo(x+w,y+h-br); p.arcTo(x+w,y+h,x+w-br,y+h,br);
+  p.lineTo(x+bl,y+h); p.arcTo(x,y+h,x,y+h-bl,bl);
+  p.lineTo(x,y+tl); p.arcTo(x,y,x+tl,y,tl); p.closePath(); return p;
+}
+
+/* ---------- hand geometry ---------- */
+const FINGERS = [
+  {x:165,y:395,a:-19,len:175,w:43, name:'Pinky'},
+  {x:226,y:358,a:-7, len:232,w:48, name:'Ring'},
+  {x:290,y:348,a:1,  len:256,w:50, name:'Middle'},
+  {x:354,y:362,a:9,  len:232,w:48, name:'Pointer'},
+  {x:408,y:505,a:50, len:178,w:54, name:'Thumb', thumb:true}
+];
+const palmPath = new Path2D();
+palmPath.moveTo(160,790); palmPath.lineTo(145,600); palmPath.quadraticCurveTo(125,480,145,400);
+palmPath.quadraticCurveTo(160,345,245,340); palmPath.lineTo(315,338); palmPath.quadraticCurveTo(395,340,405,420);
+palmPath.lineTo(425,560); palmPath.quadraticCurveTo(432,640,405,700); palmPath.lineTo(400,790); palmPath.closePath();
+
+const handPath = new Path2D(); handPath.addPath(palmPath);
+const HALO_PAD = 12, HALO_RES = 4;
+function fingerPath(f){
+  const wb = f.w*1.08, wt = f.w*0.9, p = new Path2D();
+  p.moveTo(-wb/2, 40); p.lineTo(-wb/2, 0);
+  p.bezierCurveTo(-wb/2, -f.len*0.45, -wt/2, -f.len*0.7, -wt/2, -f.len + wt/2);
+  p.arc(0, -f.len + wt/2, wt/2, Math.PI, 0);
+  p.bezierCurveTo(wt/2, -f.len*0.7, wb/2, -f.len*0.45, wb/2, 0);
+  p.lineTo(wb/2, 40); p.closePath(); return p;
+}
+const nails = FINGERS.map((f,i) => {
+  const m = new DOMMatrix().translate(f.x,f.y).rotate(f.a);
+  const cap = fingerPath(f);
+  handPath.addPath(cap, m);
+  const wt = f.w*0.9, nw = wt*0.84, nh = f.len*(f.thumb ? 0.4 : 0.36), top = -f.len-3;
+  const local = rrect(new Path2D(), -nw/2, top, nw, nh, [nw/2, nw/2, nw*0.42, nw*0.42]);
+  const path = new Path2D(); path.addPath(local, m);
+  const n = {i, f, m, minv:m.inverse(), cap, local, path, nw, nh, top, x0:-nw/2-2, y0:top-2, bw:nw+4, bh:nh+4};
+  const mk = (res, pad) => { const c = document.createElement('canvas'); c.width = Math.ceil((n.bw+pad*2)*res); c.height = Math.ceil((n.bh+pad*2)*res); const x = c.getContext('2d'); x.setTransform(res,0,0,res,-(n.x0-pad)*res,-(n.y0-pad)*res); return [c,x]; };
+  [n.pc, n.px] = mk(L, 0);
+  [n.gc, n.gx] = mk(L, 0);
+  [n.hc, n.hcx] = mk(HALO_RES, HALO_PAD);
+  n.wt = wt; n.hasGlow = false;
+  return n;
+});
+const axisT = (n,y) => (y - n.top) / n.nh;
+function inNail(n, p){
+  if (hitX.isPointInPath(n.local, p.x, p.y)) return true;
+  return p.x > n.x0-6 && p.x < n.x0+n.bw+6 && p.y > n.y0-6 && p.y < n.y0+n.bh+6;
+}
+
+/* ---------- camera ---------- */
+function camFor(i){
+  if (i < 0) return {gx:300, gy:410, rot:0, z:.92};
+  const n = nails[i], p = n.m.transformPoint(new DOMPoint(0, n.top + n.nh*0.56));
+  return {gx:p.x, gy:p.y, rot:n.f.a, z:Math.min(600/(n.nh*1.22), 430/n.nw)};
+}
+const camMatrix = c => new DOMMatrix().translate(300,380).scale(c.z).rotate(-c.rot).translate(-c.gx,-c.gy);
+const ease = k => k < .5 ? 4*k*k*k : 1 - Math.pow(-2*k+2, 3)/2;
+function goTo(i, instant){
+  cur = i;
+  const to = camFor(i);
+  if (instant){ cam = to; tween = null; }
+  else tween = {from:{...cam}, to, t0:performance.now(), dur:750};
+  updNav(); updStatus();
+}
+
+/* ---------- drawing the hand ---------- */
+function hexA(h,a){ const [r,g,b] = hexRgb(h); return `rgba(${r},${g},${b},${a})`; }
+function drawBg(){
+  const x = bgX;
+  const g = x.createLinearGradient(0,0,W,H); g.addColorStop(0,'#ffe3f1'); g.addColorStop(1,'#f3dcff');
+  x.fillStyle = g; x.fillRect(0,0,W,H);
+  x.fillStyle = 'rgba(255,255,255,.6)';
+  for (let yy = 18, r = 0; yy < H; yy += 34, r++) for (let xx = (r%2 ? 34 : 17); xx < W; xx += 34){ x.beginPath(); x.arc(xx,yy,3.2,0,TAU); x.fill(); }
+  x.strokeStyle = 'rgba(255,255,255,.85)'; x.lineWidth = 3; x.setLineDash([10,8]);
+  x.strokeRect(14,14,W-28,H-28); x.setLineDash([]);
+}
+function inFinger(x, n, fn){ x.save(); x.transform(n.m.a,n.m.b,n.m.c,n.m.d,n.m.e,n.m.f); fn(); x.restore(); }
+function drawHand(x){
+  const base = skin, shade = darken(skin,.12), line = darken(skin,.3);
+  x.save(); x.shadowColor = 'rgba(120,30,90,.25)'; x.shadowBlur = 28; x.shadowOffsetY = 12; x.fillStyle = base; x.fill(handPath); x.restore();
+  x.lineWidth = 3.5; x.lineJoin = 'round'; x.strokeStyle = line; x.stroke(handPath);
+  x.fillStyle = base; x.fill(handPath);
+  x.save(); x.clip(palmPath);
+  const pg = x.createRadialGradient(285,560,40,285,560,260); pg.addColorStop(0,'rgba(255,255,255,.16)'); pg.addColorStop(1, hexA(shade,.3));
+  x.fillStyle = pg; x.fillRect(100,300,400,520); x.restore();
+  for (const n of nails){
+    const f = n.f;
+    inFinger(x, n, () => {
+      x.save(); x.beginPath(); x.rect(-f.w, -f.len-10, f.w*2, f.len+14); x.clip();
+      const g = x.createLinearGradient(-f.w*0.55,0,f.w*0.55,0);
+      g.addColorStop(0, hexA(shade,.5)); g.addColorStop(.3, hexA(shade,0)); g.addColorStop(.45,'rgba(255,255,255,.14)'); g.addColorStop(.6, hexA(shade,0)); g.addColorStop(1, hexA(shade,.55));
+      x.fillStyle = g; x.fill(n.cap);
+      const tip = x.createRadialGradient(0, -f.len + n.nh*0.6, 2, 0, -f.len + n.nh*0.6, n.nh*0.95);
+      tip.addColorStop(0,'rgba(255,120,150,.16)'); tip.addColorStop(1,'rgba(255,120,150,0)');
+      x.fillStyle = tip; x.fill(n.cap);
+      x.restore();
+      // soft cuticle edge
+      x.strokeStyle = hexA(line,.18); x.lineWidth = 1.2; x.lineCap = 'round';
+      x.beginPath(); x.moveTo(-n.nw*0.5, n.top+n.nh+1.5); x.quadraticCurveTo(0, n.top+n.nh+6, n.nw*0.5, n.top+n.nh+1.5); x.stroke();
+    });
+  }
+}
+function drawNail(x, n, t, forExport){
+  // bare nail
+  x.fillStyle = bare; x.fill(n.local);
+  x.save(); x.clip(n.local);
+  x.fillStyle = 'rgba(255,255,255,.35)'; x.beginPath(); x.ellipse(0, n.top+n.nh, n.nw*0.3, n.nh*0.18, 0, 0, TAU); x.fill();
+  x.drawImage(n.pc, n.x0, n.y0, n.bw, n.bh);
+  // gloss
+  const gx = -n.nw*0.3, gy = n.top + n.nh*0.14;
+  const g = x.createLinearGradient(gx,0,gx+n.nw*0.18,0); g.addColorStop(0,'rgba(255,255,255,.6)'); g.addColorStop(1,'rgba(255,255,255,0)');
+  x.fillStyle = g; x.fill(rrect(new Path2D(), gx, gy, n.nw*0.18, n.nh*0.58, n.nw*0.09));
+  x.fillStyle = 'rgba(255,255,255,.7)'; x.beginPath(); x.ellipse(n.nw*0.18, n.top+n.nh*0.2, n.nw*0.07, n.nw*0.05, 0, 0, TAU); x.fill();
+  x.restore();
+  x.strokeStyle = hexA(darken(skin,.28),.6); x.lineWidth = 1.1; x.stroke(n.local);
+  for (const d of decos){
+    if (d.nail !== n.i) continue;
+    d.kind === 'gem' ? drawGem(x,d.shape,d.color,d.x,d.y,d.s,d.rot) : drawSticker(x,d);
+    if (d.kind === 'gem' && lightsOn && !forExport){
+      const ph = (t*0.0011 + d.seed) % 3.2;
+      if (ph < 1) star4(x, d.x - d.s*.45, d.y - d.s*.55, d.s*.9*Math.sin(ph*Math.PI), 'rgba(255,255,255,.95)');
+    }
+  }
+}
+
+/* ---------- painting ---------- */
+function circle(x,px,py,r,fill){ x.fillStyle = fill; x.beginPath(); x.arc(px,py,r,0,TAU); x.fill(); }
+function erase(x,px,py,r){ x.save(); x.globalCompositeOperation = 'destination-out'; circle(x,px,py,r,'#000'); x.restore(); }
+const gradCache = new Map();
+function chromeGrad(n,p){
+  const key = n.i + p.id; if (gradCache.has(key)) return gradCache.get(key);
+  const g = n.px.createLinearGradient(-n.nw/2, 0, n.nw/2, 0);
+  if (p.type==='holo'){ ['#ffb3e6','#b3c7ff','#b3fff0','#ffffff','#fff3b3','#e0b3ff'].forEach((c,i,a)=>g.addColorStop(i/(a.length-1),c)); }
+  else { g.addColorStop(0,darken(p.c,.38)); g.addColorStop(.28,p.c); g.addColorStop(.46,'#ffffff'); g.addColorStop(.6,lighten(p.c,.25)); g.addColorStop(1,darken(p.c,.42)); }
+  gradCache.set(key,g); return g;
+}
+function dab(n,px,py,r){
+  const p = polish; let col;
+  if (p.type !== 'glow') erase(n.gx,px,py,r);
+  switch (p.type){
+    case 'solid': case 'glitter': col = p.c; break;
+    case 'rainbow': col = `hsl(${(clamp01(axisT(n,py))*300 + p.h0) % 360},${p.s}%,${p.l}%)`; break;
+    case 'ombre': col = ramp(p.c, clamp01(axisT(n,py))); break;
+    case 'chrome': case 'holo': col = chromeGrad(n,p); break;
+    case 'glow': col = p.day; circle(n.gx,px,py,r,p.c); n.hasGlow = true; break;
+  }
+  circle(n.px,px,py,r,col);
+  if (p.sparks){
+    const k = Math.ceil(r*1.6);
+    for (let i=0;i<k;i++){
+      const a = Math.random()*TAU, d = Math.sqrt(Math.random())*r, s = rnd(.35,1.1);
+      n.px.fillStyle = p.sparks[(Math.random()*p.sparks.length)|0];
+      n.px.fillRect(px+Math.cos(a)*d-s/2, py+Math.sin(a)*d-s/2, s, s);
+    }
+  }
+}
+function clipBoth(n){ n.px.save(); n.px.clip(n.local); n.gx.save(); n.gx.clip(n.local); }
+function unclipBoth(n){ n.px.restore(); n.gx.restore(); }
+function fillNail(n){
+  clipBoth(n);
+  for (let v = n.top-3; v <= n.top+n.nh+3; v += 3.2)
+    for (let u = -n.nw/2-3; u <= n.nw/2+3; u += 3.2) dab(n, u, v, 4.2);
+  unclipBoth(n);
+}
+function clearNail(n){ clearLayer(n.px); clearLayer(n.gx); n.hasGlow = false; decos = decos.filter(d => d.nail !== n.i); }
+function afterEdit(n){
+  buildHalo(n);
+  drawThumb(n);
+}
+function blur1D(src, dst, w, h, r, horiz){
+  const inv = 1/(2*r+1), outer = horiz ? h : w, len = horiz ? w : h, step = horiz ? 4 : w*4;
+  for (let o=0; o<outer; o++){
+    const base = horiz ? o*w*4 : o*4;
+    for (let c=0; c<3; c++){
+      const b = base + c; let sum = 0;
+      for (let k=-r; k<=r; k++) sum += src[b + Math.min(len-1, Math.max(0,k))*step];
+      for (let i=0; i<len; i++){
+        dst[b + i*step] = sum*inv;
+        sum += src[b + Math.min(len-1, i+r+1)*step] - src[b + Math.max(0, i-r)*step];
+      }
+    }
+  }
+}
+function buildHalo(n){
+  const c = n.hc, x = n.hcx;
+  if (!n.hasGlow) return;
+  x.save(); x.setTransform(1,0,0,1,0,0); x.fillStyle = '#000'; x.fillRect(0,0,c.width,c.height); x.restore();
+  x.drawImage(n.gc, n.x0, n.y0, n.bw, n.bh);
+  x.save(); x.setTransform(1,0,0,1,0,0);
+  const id = x.getImageData(0,0,c.width,c.height), d = id.data, tmp = new Uint8ClampedArray(d);
+  for (let pass=0; pass<3; pass++){ blur1D(d,tmp,c.width,c.height,9,true); blur1D(tmp,d,c.width,c.height,9,false); }
+  x.putImageData(id,0,0); x.restore();
+}
+
+/* ---------- jewels & stickers ---------- */
+function gemPath(shape,s){
+  const p = new Path2D();
+  switch (shape){
+    case 'round': p.arc(0,0,s,0,TAU); break;
+    case 'heart': p.moveTo(0,s*.95); p.bezierCurveTo(-s*1.5,-s*.05,-s*.65,-s*1.25,0,-s*.42); p.bezierCurveTo(s*.65,-s*1.25,s*1.5,-s*.05,0,s*.95); break;
+    case 'star': for (let i=0;i<10;i++){ const r = i%2 ? s*.5 : s*1.15, a = -Math.PI/2 + i*Math.PI/5; i ? p.lineTo(Math.cos(a)*r, Math.sin(a)*r) : p.moveTo(Math.cos(a)*r, Math.sin(a)*r); } break;
+    case 'tear': p.moveTo(0,-s*1.25); p.bezierCurveTo(s*.55,-s*.6,s*.95,0,s*.95,s*.3); p.arc(0,s*.3,s*.95,0,Math.PI); p.bezierCurveTo(-s*.95,0,-s*.55,-s*.6,0,-s*1.25); break;
+    case 'square': rrect(p,-s*.82,-s*.82,s*1.64,s*1.64,s*.18); break;
+    case 'marquise': p.moveTo(0,-s*1.3); p.quadraticCurveTo(s*1.05,0,0,s*1.3); p.quadraticCurveTo(-s*1.05,0,0,-s*1.3); break;
+  }
+  p.closePath(); return p;
+}
+function drawGem(x, shape, colKey, px, py, s, rot){
+  const c = GEMC[colKey];
+  x.save(); x.translate(px,py); x.rotate(rot||0);
+  const p = gemPath(shape,s);
+  x.save(); x.shadowColor = 'rgba(60,10,50,.38)'; x.shadowBlur = 6; x.shadowOffsetY = 2;
+  const g = x.createRadialGradient(-s*.35,-s*.4,s*.05,0,0,s*1.35); g.addColorStop(0,c.light); g.addColorStop(.45,c.base); g.addColorStop(1,c.dark);
+  x.fillStyle = g; x.fill(p); x.restore();
+  x.lineWidth = Math.max(.3, s*.08); x.strokeStyle = c.dark; x.stroke(p);
+  const inner = gemPath(shape, s*.5);
+  x.fillStyle = 'rgba(255,255,255,.22)'; x.fill(inner);
+  x.strokeStyle = 'rgba(255,255,255,.6)'; x.lineWidth = Math.max(.25, s*.06); x.stroke(inner);
+  x.fillStyle = 'rgba(255,255,255,.92)'; x.beginPath(); x.ellipse(-s*.33,-s*.36,s*.2,s*.11,-.6,0,TAU); x.fill();
+  x.restore();
+}
+function drawSticker(x, d){
+  x.save(); x.translate(d.x,d.y); x.rotate(d.rot);
+  x.font = `${d.s}px ${EMOJI_FONT}`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#000';
+  x.shadowColor = '#ffffff'; x.shadowBlur = 4; x.fillText(d.ch,0,0); x.fillText(d.ch,0,0);
+  x.shadowColor = 'rgba(60,10,50,.35)'; x.shadowBlur = 5; x.shadowOffsetY = 2; x.fillText(d.ch,0,0);
+  x.restore();
+}
+function star4(x,px,py,r,col){ x.fillStyle = col; x.beginPath(); x.moveTo(px,py-r); x.quadraticCurveTo(px,py,px+r,py); x.quadraticCurveTo(px,py,px,py+r); x.quadraticCurveTo(px,py,px-r,py); x.quadraticCurveTo(px,py,px,py-r); x.fill(); }
+
+/* ---------- render ---------- */
+function renderScene(x, M, t, forExport){
+  x.drawImage(bgC,0,0,W,H);
+  x.save(); x.transform(M.a,M.b,M.c,M.d,M.e,M.f);
+  drawHand(x);
+  for (const n of nails) inFinger(x, n, () => drawNail(x, n, t, forExport));
+  x.restore();
+  if (!lightsOn){
+    x.fillStyle = 'rgba(14,5,36,.86)'; x.fillRect(0,0,W,H);
+    x.save(); x.transform(M.a,M.b,M.c,M.d,M.e,M.f);
+    for (const n of nails){
+      if (!n.hasGlow) continue;
+      inFinger(x, n, () => {
+        const P = HALO_PAD, pulse = forExport ? 1 : .78 + .22*Math.sin(t*0.0028 + n.i*1.3);
+        x.globalCompositeOperation = 'lighter';
+        x.globalAlpha = .95*pulse; x.drawImage(n.hc, n.x0-P, n.y0-P, n.bw+P*2, n.bh+P*2);
+        const k = 1.1 + .06*pulse, cx = n.x0 + n.bw/2, cy = n.y0 + n.bh/2, ww = (n.bw+P*2)*k, hh = (n.bh+P*2)*k;
+        x.globalAlpha = .55*pulse; x.drawImage(n.hc, cx-ww/2, cy-hh/2, ww, hh);
+        x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1;
+        x.save(); x.clip(n.local); x.drawImage(n.gc, n.x0, n.y0, n.bw, n.bh);
+        x.globalCompositeOperation = 'lighter'; x.globalAlpha = .25 + .2*pulse; x.drawImage(n.gc, n.x0, n.y0, n.bw, n.bh);
+        x.restore();
+        x.globalAlpha = 1; x.globalCompositeOperation = 'source-over';
+        for (const d of decos) if (d.nail === n.i) d.kind === 'gem' ? drawGem(x,d.shape,d.color,d.x,d.y,d.s,d.rot) : drawSticker(x,d);
+      });
+    }
+    x.restore();
+  }
+  if (!forExport) for (const p of particles) star4(x,p.x,p.y,p.r*p.life,p.col);
+}
+let running = false;
+function frame(t){
+  if (!running) return;
+  if (tween){
+    const k = Math.min(1, (t - tween.t0) / tween.dur), e = ease(k), a = tween.from, b = tween.to;
+    let dr = b.rot - a.rot;
+    cam = {gx:a.gx+(b.gx-a.gx)*e, gy:a.gy+(b.gy-a.gy)*e, rot:a.rot+dr*e, z:a.z*Math.pow(b.z/a.z, e)};
+    if (k >= 1){ cam = {...b}; tween = null; }
+  }
+  particles = particles.filter(p => (p.life -= 0.022) > 0);
+  for (const p of particles){ p.x += p.vx; p.y += p.vy; p.vy += 0.08; }
+  dx.clearRect(0,0,W,H);
+  renderScene(dx, camMatrix(cam), t, false);
+  requestAnimationFrame(frame);
+}
+function burst(px,py,n=12){
+  const cols = ['#ffffff','#ffe45c','#ff8fd0','#9ffcf4','#d4b6ff'];
+  for (let i=0;i<n;i++){ const a = Math.random()*TAU, sp = rnd(2,5.5); particles.push({x:px,y:py,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-1.5,r:rnd(6,13),life:1,col:cols[i%cols.length]}); }
+}
+const toScreen = (n,p) => camMatrix(cam).multiply(n.m).transformPoint(new DOMPoint(p.x,p.y));
+
+/* ---------- nail thumbnails ---------- */
+const thumbs = [];
+function drawThumb(n){
+  const x = thumbs[n.i]; if (!x || !skin) return;
+  x.setTransform(1,0,0,1,0,0); x.clearRect(0,0,52,76);
+  const sc = Math.min(48/n.bw, 72/n.bh);
+  x.setTransform(sc,0,0,sc, 26 - sc*(n.x0+n.bw/2), 38 - sc*(n.y0+n.bh/2));
+  x.fillStyle = bare; x.fill(n.local);
+  x.save(); x.clip(n.local); x.drawImage(n.pc, n.x0, n.y0, n.bw, n.bh); x.restore();
+  for (const d of decos) if (d.nail === n.i) d.kind === 'gem' ? drawGem(x,d.shape,d.color,d.x,d.y,d.s,d.rot) : drawSticker(x,d);
+  x.strokeStyle = '#2b0d3e'; x.lineWidth = 2.2/sc; x.stroke(n.local);
+}
+const drawAllThumbs = () => nails.forEach(drawThumb);
+
+/* ---------- history ---------- */
+function snap(n, withPaint){
+  const e = {nail:n.i, decos: decos.map(d => ({...d}))};
+  if (withPaint){ e.pc = copyOf(n.pc); e.hasGlow = n.hasGlow; if (n.hasGlow) e.gc = copyOf(n.gc); }
+  history.push(e); if (history.length > 25) history.shift();
+  updBack();
+}
+function undo(){
+  if (!history.length){ sfx.boop(); return; }
+  const e = history.pop(), n = nails[e.nail];
+  decos = e.decos;
+  if (e.pc){ blit(n.px, e.pc); e.gc ? blit(n.gx, e.gc) : clearLayer(n.gx); n.hasGlow = e.hasGlow; afterEdit(n); }
+  drawAllThumbs();
+  if (cur !== e.nail) goTo(e.nail);
+  sfx.undo(); updBack();
+}
+function updBack(){ $('#backBtn').disabled = history.length === 0; }
+
+/* ---------- pointer ---------- */
+let stroke = null, placing = null;
+function toLogical(e){ const r = cv.getBoundingClientRect(); return new DOMPoint((e.clientX-r.left)*W/r.width, (e.clientY-r.top)*H/r.height); }
+function toLocal(n, sp){ const g = camMatrix(cam).inverse().transformPoint(sp); return n.minv.transformPoint(g); }
+cv.addEventListener('pointerdown', e => {
+  initAudio(); e.preventDefault();
+  if (tween) return;
+  const sp = toLogical(e);
+  if (cur < 0){
+    // whole-hand view: tap a nail to zoom in
+    const g = camMatrix(cam).inverse().transformPoint(sp);
+    let best = -1, bd = 1e9;
+    nails.forEach(n => { const l = n.minv.transformPoint(g); const d = Math.hypot(l.x, l.y - (n.top + n.nh/2)); if (d < bd){ bd = d; best = n.i; } });
+    if (bd < 60){ sfx.swoosh(); goTo(best); } else sfx.boop();
+    return;
+  }
+  const n = nails[cur], p = toLocal(n, sp);
+  if (mode === 'paint'){
+    if (!inNail(n,p)){ sfx.boop(); hint('Paint on the nail.'); return; }
+    snap(n, true);
+    if (size === 3){ fillNail(n); afterEdit(n); sfx.swish(); return; }
+    clipBoth(n); stroke = {n, x:p.x, y:p.y, sponge:false}; dab(n,p.x,p.y,BRUSH_R[size]); brushSound(true,'paint',.15);
+  } else if (mode === 'sponge'){
+    snap(n, true);
+    if (size === 3){ clearNail(n); afterEdit(n); sfx.scrub(); return; }
+    stroke = {n, x:p.x, y:p.y, sponge:true}; spongeAt(n,p.x,p.y); brushSound(true,'sponge',.2);
+  } else {
+    if (!hitX.isPointInPath(n.cap, p.x, p.y) && !inNail(n,p)){ sfx.boop(); hint('Place it on this finger.'); return; }
+    snap(n, false);
+    const sz = Math.min(size,2);
+    const d = mode === 'gem'
+      ? {nail:n.i, kind:'gem', shape:gemSel.shape, color:gemSel.color, x:p.x, y:p.y, s:GEM_S[sz], rot:0, seed:Math.random()*3}
+      : {nail:n.i, kind:'sticker', ch:stkSel, x:p.x, y:p.y, s:STK_S[sz], rot:rnd(-.25,.25)};
+    decos.push(d); placing = d;
+    if (mode === 'gem'){ sfx.sparkle(); burst(sp.x, sp.y); } else { sfx.pop(); burst(sp.x, sp.y, 7); }
+  }
+  try { cv.setPointerCapture(e.pointerId); } catch(_) {}
+});
+cv.addEventListener('pointermove', e => {
+  if (!stroke && !placing) return;
+  const n = nails[cur]; if (!n) return;
+  const sp = toLogical(e), p = toLocal(n, sp);
+  if (placing){ placing.x = p.x; placing.y = p.y; return; }
+  const dist = Math.hypot(p.x-stroke.x, p.y-stroke.y);
+  const r = stroke.sponge ? SPONGE_R[size] : BRUSH_R[size], steps = Math.max(1, Math.ceil(dist/(r*.35)));
+  for (let i=1;i<=steps;i++){
+    const qx = stroke.x+(p.x-stroke.x)*i/steps, qy = stroke.y+(p.y-stroke.y)*i/steps;
+    stroke.sponge ? spongeAt(n,qx,qy) : dab(n,qx,qy,r);
+  }
+  brushSound(true, stroke.sponge ? 'sponge' : 'paint', Math.min(1, dist*.25));
+  if (!lightsOn && performance.now() - (stroke.halo||0) > 120){ stroke.halo = performance.now(); buildHalo(n); }
+  stroke.x = p.x; stroke.y = p.y;
+});
+function endPointer(){
+  if (stroke){ if (!stroke.sponge) unclipBoth(stroke.n); afterEdit(stroke.n); stroke = null; brushSound(false); }
+  if (placing){ drawThumb(nails[placing.nail]); placing = null; }
+}
+cv.addEventListener('pointerup', endPointer);
+cv.addEventListener('pointercancel', endPointer);
+cv.addEventListener('lostpointercapture', endPointer);
+function spongeAt(n,x,y){
+  const r = SPONGE_R[size];
+  erase(n.px,x,y,r); erase(n.gx,x,y,r);
+  const before = decos.length;
+  decos = decos.filter(d => d.nail !== n.i || Math.hypot(d.x-x, d.y-y) > r + d.s*.5);
+  if (decos.length < before) sfx.pop();
+}
+
+/* ---------- nail navigation ---------- */
+function buildFingers(){
+  const row = $('#fingers');
+  nails.forEach(n => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'fbtn'; b.dataset.i = n.i;
+    const c = document.createElement('canvas'); c.width = 52; c.height = 76; thumbs[n.i] = c.getContext('2d');
+    const s = document.createElement('span'); s.textContent = n.f.name;
+    b.append(c, s); b.setAttribute('aria-label', n.f.name + ' nail');
+    b.addEventListener('click', () => { initAudio(); if (cur !== n.i){ sfx.swoosh(); goTo(n.i); } });
+    row.appendChild(b);
+  });
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'fbtn'; b.dataset.i = -1;
+  b.innerHTML = '<svg class="hand-ic" viewBox="0 0 26 38" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 22V11a2 2 0 0 1 4 0v8V7a2 2 0 0 1 4 0v12V9a2 2 0 0 1 4 0v12l2-4a2 2 0 0 1 3.4 2L20 30a6 6 0 0 1-5 3h-3a6 6 0 0 1-6-6v-8a2 2 0 0 1 4 0"/></svg><span>Whole hand</span>';
+  b.addEventListener('click', () => { initAudio(); if (cur !== -1){ sfx.swoosh(); goTo(-1); } });
+  row.appendChild(b);
+}
+function updNav(){
+  document.querySelectorAll('.fbtn').forEach(b => b.classList.toggle('cur', +b.dataset.i === cur));
+  $('#prevBtn').disabled = cur === 0;
+  $('#nextLbl').textContent = cur < 0 ? 'Start at the pinky' : cur === 4 ? 'Finish!' : `Next nail: ${FINGERS[cur+1].name}`;
+}
+function nextNail(){
+  initAudio();
+  if (cur < 0){ sfx.swoosh(); goTo(0); return; }
+  if (cur < 4){ sfx.next(); goTo(cur+1); return; }
+  goTo(-1); sfx.fanfare();
+  setTimeout(() => { burst(150,250,16); burst(450,250,16); burst(300,180,16); }, 450);
+  toast(`All 5 nails done! Tap Save picture to keep ${player}'s design.`);
+}
+function prevNail(){
+  initAudio();
+  if (cur < 0){ sfx.swoosh(); goTo(4); return; }
+  if (cur > 0){ sfx.swoosh(); goTo(cur-1); }
+}
+
+/* ---------- audio ---------- */
+let AC = null, master, musicG, sfxG, noiseBuf, brushF, brushL, brushG;
+let musicOn = true, sfxOn = true;
+function initAudio(){
+  if (AC){ if (AC.state === 'suspended') AC.resume(); return; }
+  try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch(_) { return; }
+  master = AC.createGain(); master.gain.value = .9; master.connect(AC.destination);
+  musicG = AC.createGain(); musicG.gain.value = musicOn ? .17 : 0; musicG.connect(master);
+  sfxG = AC.createGain(); sfxG.gain.value = sfxOn ? .85 : 0; sfxG.connect(master);
+  noiseBuf = AC.createBuffer(1, AC.sampleRate, AC.sampleRate);
+  const d = noiseBuf.getChannelData(0); for (let i=0;i<d.length;i++) d[i] = Math.random()*2-1;
+  const src = AC.createBufferSource(); src.buffer = noiseBuf; src.loop = true;
+  brushF = AC.createBiquadFilter(); brushF.type = 'highpass'; brushF.frequency.value = 1400; brushF.Q.value = .5;
+  brushL = AC.createBiquadFilter(); brushL.type = 'lowpass'; brushL.frequency.value = 5200; brushL.Q.value = .3;
+  brushG = AC.createGain(); brushG.gain.value = 0;
+  src.connect(brushF).connect(brushL).connect(brushG).connect(sfxG); src.start();
+}
+function brushSound(on, kind, level){
+  if (!AC) return; const t = AC.currentTime;
+  if (!on){ brushG.gain.setTargetAtTime(0, t, .08); return; }
+  const sp = kind === 'sponge';
+  brushF.frequency.setTargetAtTime(sp ? 180 : 1400, t, .02);
+  brushL.frequency.setTargetAtTime(sp ? 900 : 5200, t, .02);
+  brushG.gain.setTargetAtTime(sp ? .02 + level*.07 : .006 + level*.028, t, .07);
+}
+function tone(f, dur, o = {}){
+  if (!AC) return;
+  const {type='sine', vol=.18, at=0, to=null, attack=.006, dest=sfxG} = o;
+  const t = (o.t ?? AC.currentTime) + at;
+  const osc = AC.createOscillator(), g = AC.createGain();
+  osc.type = type; osc.frequency.setValueAtTime(f, t);
+  if (to) osc.frequency.exponentialRampToValueAtTime(to, t+dur);
+  g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t+attack); g.gain.exponentialRampToValueAtTime(.0001, t+dur);
+  osc.connect(g).connect(dest); osc.start(t); osc.stop(t+dur+.05);
+}
+function noise(dur, o = {}){
+  if (!AC) return;
+  const {freq=2000, ftype='bandpass', q=1, vol=.2, at=0, dest=sfxG} = o;
+  const t = (o.t ?? AC.currentTime) + at;
+  const s = AC.createBufferSource(); s.buffer = noiseBuf;
+  const f = AC.createBiquadFilter(); f.type = ftype; f.frequency.value = freq; f.Q.value = q;
+  const g = AC.createGain(); g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t+dur);
+  s.connect(f).connect(g).connect(dest); s.start(t, Math.random()*.5); s.stop(t+dur+.02);
+}
+const mtof = m => 440 * Math.pow(2, (m-69)/12);
+const sfx = {
+  tap(){ tone(880,.07,{to:1200,vol:.12}); },
+  pick(){ tone(320,.09,{to:950,vol:.22}); noise(.05,{freq:3000,vol:.08}); },
+  boop(){ tone(240,.14,{to:170,vol:.14,type:'triangle'}); },
+  swish(){ noise(.4,{freq:3200,q:.4,vol:.05}); noise(.3,{freq:2400,q:.4,vol:.035,at:.12}); },
+  scrub(){ noise(.3,{freq:700,q:.5,vol:.25}); noise(.2,{freq:900,q:.5,vol:.18,at:.15}); },
+  sparkle(){ [1568,2093,2637,3136].forEach((f,i)=>tone(f,.28,{type:'triangle',vol:.1,at:i*.045})); },
+  pop(){ tone(520,.09,{to:1100,vol:.18}); tone(780,.08,{vol:.08,at:.06}); },
+  undo(){ tone(950,.18,{to:320,vol:.13,type:'triangle'}); },
+  lights(off){ off ? tone(420,.25,{to:110,vol:.12,type:'sawtooth'}) : tone(200,.22,{to:760,vol:.1,type:'triangle'}); noise(.04,{freq:5000,vol:.12}); },
+  chime(){ [72,76,79,84,88].forEach((m,i)=>{ tone(mtof(m),.6,{type:'sine',vol:.13,at:i*.08}); tone(mtof(m)*3,.3,{vol:.03,at:i*.08}); }); },
+  fanfare(){ [72,76,79].forEach((m,i)=>tone(mtof(m),.18,{type:'triangle',vol:.16,at:i*.1})); tone(mtof(84),.6,{type:'triangle',vol:.16,at:.3}); setTimeout(()=>sfx.sparkle(),380); },
+  neon(){ [0,.13,.24,.42].forEach((at,i)=>tone(110,.07+(i===3?.4:0),{type:'sawtooth',vol:.06,at})); tone(mtof(91),.4,{vol:.06,at:.45}); },
+  tab(){ tone(660,.06,{to:880,vol:.1,type:'triangle'}); },
+  swoosh(){ noise(.45,{freq:1200,q:.6,vol:.14}); tone(300,.4,{to:700,vol:.05,type:'triangle'}); },
+  next(){ sfx.swoosh(); [76,79,84].forEach((m,i)=>tone(mtof(m),.18,{type:'triangle',vol:.1,at:.12+i*.07})); }
+};
+
+/* background music: dreamy salon lounge loop */
+const BPM = 98, SD = 60/BPM/4;
+const PROG = [{root:41,notes:[53,57,60,64]},{root:40,notes:[52,55,59,62]},{root:38,notes:[50,53,57,60]},{root:36,notes:[48,52,55,59]}];
+const BASS = {0:0,3:0,6:12,8:7,10:0,14:12};
+const MEL = {0:76,3:79,6:81,10:79,14:76,16:74,19:76,22:79,26:76,32:72,35:74,38:76,42:74,48:71,51:72,54:74,58:79};
+let mTimer = null, mStep = 0, mNext = 0, mCycle = 0;
+function startMusic(){
+  if (!AC || mTimer || !musicOn) return;
+  mNext = AC.currentTime + .1; mStep = 0;
+  mTimer = setInterval(() => {
+    if (mNext < AC.currentTime - .2) mNext = AC.currentTime + .05;
+    while (mNext < AC.currentTime + .15){ playStep(mStep, mNext); mNext += SD; mStep = (mStep+1) % 64; if (!mStep) mCycle++; }
+  }, 30);
+}
+function stopMusic(){ clearInterval(mTimer); mTimer = null; }
+function playStep(s, t){
+  const bar = (s>>4)&3, st = s&15, ch = PROG[bar], M = {t, dest:musicG};
+  if (st===0 || st===8) tone(140,.28,{...M,to:42,vol:.7,attack:.003});
+  if (st===4 || st===12) noise(.14,{...M,freq:1700,q:.7,vol:.22});
+  if (st%2===0) noise(.04,{...M,freq:8000,ftype:'highpass',vol: st%4===2 ? .09 : .045});
+  if (BASS[st] !== undefined) tone(mtof(ch.root+BASS[st]), SD*1.7, {...M,type:'triangle',vol:.32,attack:.01});
+  if (st===0) ch.notes.forEach(n => { tone(mtof(n), SD*7, {...M,vol:.07,attack:.02}); tone(mtof(n)*2, SD*3, {...M,vol:.018}); });
+  if (st===6 || st===10) ch.notes.forEach(n => tone(mtof(n+12), SD*1.6, {...M,vol:.035}));
+  if (mCycle % 2 === 1 && MEL[s] !== undefined){ tone(mtof(MEL[s]), SD*3, {...M,type:'triangle',vol:.07}); tone(mtof(MEL[s])*2, SD*1.5, {...M,vol:.015}); }
+  if ((st===2 || st===13) && Math.random() < .3) tone(mtof(ch.notes[(Math.random()*4)|0]+24), .7, {...M,vol:.03});
+}
+
+/* ---------- UI ---------- */
+let toastT;
+function toast(msg){ const el = $('#toast'); el.textContent = msg; el.hidden = false; clearTimeout(toastT); toastT = setTimeout(()=>{ el.hidden = true; }, 2600); }
+let hintT;
+function hint(msg){ const el = $('#status'); el.textContent = msg; clearTimeout(hintT); hintT = setTimeout(updStatus, 1800); }
+function updStatus(){
+  const sz = SIZE_NAMES[size].toLowerCase();
+  let s;
+  if (cur < 0) s = "Here's the whole hand! Tap a nail to work on it again, or save your picture.";
+  else {
+    if (mode === 'paint') s = size === 3 ? `${polish.name} · tap the nail to paint it all at once` : `${polish.name} · ${sz} brush · drag on the nail`;
+    else if (mode === 'sponge') s = size === 3 ? 'Sponge · tap to wipe this nail clean' : `Sponge · ${sz} · scrub away polish, jewels and stickers`;
+    else if (mode === 'gem') s = `${cap(gemSel.color)} ${GEM_SHAPES.find(g=>g[0]===gemSel.shape)[1].toLowerCase()} jewel · tap the nail`;
+    else s = `Sticker ${stkSel} · tap the nail`;
+    s = `Nail ${cur+1} of 5 · ${FINGERS[cur].name} — ${s}`;
+  }
+  if (!lightsOn) s = 'Lights off! ' + (nails.some(n => n.hasGlow) ? 'Look at that glow!' : 'Paint with a glow polish to light it up.');
+  $('#status').textContent = s;
+}
+const cap = s => s[0].toUpperCase() + s.slice(1);
+function clearSel(){ document.querySelectorAll('.bottle.sel,.gem.sel,.stk.sel').forEach(b=>b.classList.remove('sel')); }
+function setMode(m){ mode = m; $('#spongeBtn').classList.toggle('on', m === 'sponge'); if (m === 'sponge') clearSel(); updMenu(); updStatus(); }
+function updMenu(){
+  $('#mPolishSw').style.setProperty('--glass', swatchBg(polish));
+  const gx = $('#mGemsCv').getContext('2d'); gx.setTransform(2,0,0,2,0,0); gx.clearRect(0,0,28,28); drawGem(gx, gemSel.shape, gemSel.color, 14, 14.5, 9, 0);
+  $('#mStkEmo').textContent = stkSel;
+  $('#mPolish').classList.toggle('on', mode === 'paint');
+  $('#mGems').classList.toggle('on', mode === 'gem');
+  $('#mStk').classList.toggle('on', mode === 'sticker');
+}
+let pickerFrom = null;
+const WIDE = matchMedia('(min-width: 900px) and (min-height: 560px)');
+function openPicker(tab){
+  initAudio(); pickerFrom = document.activeElement;
+  if (WIDE.matches) { pickerFrom = null; }
+  document.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-selected', x.dataset.tab === tab));
+  for (const k of ['polish','gems','stickers']) $('#tab-'+k).hidden = k !== tab;
+  $('#picker').classList.add('open'); sfx.tab();
+  const sel = $('#tab-'+tab+' .sel'); if (sel) sel.scrollIntoView({block:'nearest'});
+  if (!WIDE.matches) $('#pickerClose').focus({preventScroll:true});
+}
+function closePicker(){ if (!$('#picker').classList.contains('open')) return; $('#picker').classList.remove('open'); if (pickerFrom && pickerFrom.focus) pickerFrom.focus({preventScroll:true}); }
+
+function swatchBg(p){
+  switch (p.type){
+    case 'solid': return p.c;
+    case 'rainbow': return `linear-gradient(180deg, ${[0,60,120,180,240,300].map(h=>`hsl(${(h+p.h0)%360},${p.s}%,${p.l}%)`).join(',')})`;
+    case 'ombre': return `linear-gradient(180deg, ${p.c.join(',')})`;
+    case 'glitter': return `radial-gradient(circle at 30% 35%, #fff 0 1.2px, transparent 1.8px) 0 0/7px 7px, radial-gradient(circle at 70% 70%, ${lighten(p.c,.6)} 0 1px, transparent 1.6px) 0 0/5px 5px, ${p.c}`;
+    case 'chrome': return `linear-gradient(90deg, ${darken(p.c,.38)}, ${p.c} 28%, #fff 46%, ${lighten(p.c,.25)} 60%, ${darken(p.c,.42)})`;
+    case 'holo': return 'linear-gradient(120deg,#ffb3e6,#b3c7ff,#b3fff0,#fff,#fff3b3,#e0b3ff)';
+    case 'glow': return `linear-gradient(180deg, ${p.day}, ${p.c})`;
+  }
+}
+function buildPolish(){
+  const root = $('#tab-polish');
+  for (const g of POLISH_GROUPS){
+    const h = document.createElement('div'); h.className = 'tray-title'; h.textContent = g.title;
+    if (g.note){ const sm = document.createElement('small'); sm.textContent = g.note; h.appendChild(sm); }
+    const tray = document.createElement('div'); tray.className = 'tray';
+    for (const p of g.items){
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'bottle' + (p.type==='glow' ? ' glowy' : '');
+      b.style.setProperty('--glass', swatchBg(p)); if (p.type==='glow') b.style.setProperty('--glowc', p.c);
+      b.innerHTML = '<span class="cap"></span><span class="glass"></span><span class="lbl"></span>';
+      b.querySelector('.lbl').textContent = p.name; b.setAttribute('aria-label', p.name + ' polish');
+      if (p === polish) b.classList.add('sel');
+      b.addEventListener('click', () => {
+        initAudio(); polish = p; clearSel(); b.classList.add('sel'); setMode('paint'); sfx.pick(); updMenu(); closePicker();
+        if (p.type === 'glow' && lightsOn) toast('Glow polish! Paint, then tap Lights off to see it shine.');
+      });
+      tray.appendChild(b);
+    }
+    root.append(h, tray);
+  }
+}
+function buildGems(){
+  const root = $('#gemTrays');
+  for (const [shape, label] of GEM_SHAPES){
+    const h = document.createElement('div'); h.className = 'tray-title'; h.textContent = label;
+    const tray = document.createElement('div'); tray.className = 'gem-tray';
+    for (const col of Object.keys(GEMC)){
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'gem'; b.setAttribute('aria-label', `${col} ${label} jewel`);
+      const c = document.createElement('canvas'); c.width = 64; c.height = 64; const x = c.getContext('2d'); x.scale(2,2);
+      drawGem(x, shape, col, 16, 16.5, shape==='marquise'||shape==='tear' ? 10 : 11, 0);
+      b.appendChild(c);
+      b.addEventListener('click', () => { initAudio(); gemSel = {shape, color:col}; clearSel(); b.classList.add('sel'); setMode('gem'); sfx.sparkle(); updMenu(); closePicker(); });
+      tray.appendChild(b);
+    }
+    root.append(h, tray);
+  }
+}
+function buildStickers(){
+  const tray = $('#stkTray');
+  for (const ch of STICKERS){
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'stk'; b.textContent = ch; b.setAttribute('aria-label', 'Sticker ' + ch);
+    b.addEventListener('click', () => { initAudio(); stkSel = ch; clearSel(); b.classList.add('sel'); setMode('sticker'); sfx.pop(); updMenu(); closePicker(); });
+    tray.appendChild(b);
+  }
+}
+function buildSkins(){
+  const row = $('#skinRow');
+  SKINS.forEach((t,i) => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'skin'; b.style.setProperty('--tone', t); b.setAttribute('aria-label', `Skin color ${i+1}`);
+    b.addEventListener('click', () => { initAudio(); chooseSkin(t); });
+    row.appendChild(b);
+  });
+}
+function buildBulbs(){ document.querySelectorAll('.bulbs').forEach(r => { for (let i=0;i<14;i++){ const s = document.createElement('span'); s.className = 'bulb'; r.appendChild(s); } }); }
+
+function show(id){
+  for (const s of ['#scrPick','#scrSkin','#scrSalon']) $(s).hidden = s !== id;
+  const was = running;
+  running = id === '#scrSalon';
+  if (running && !was) requestAnimationFrame(frame);
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+function lightSign(compact){
+  const sign = $('#sign'); sign.hidden = false; sign.classList.toggle('compact', !!compact);
+  sign.classList.remove('on'); void sign.offsetWidth; sign.classList.add('on');
+}
+function choosePlayer(name){
+  player = name;
+  $('#signText').textContent = `✨${name} Nail Salon✨`;
+  $('#chipName').textContent = name; $('#topbar').hidden = false;
+  sfx.fanfare(); setTimeout(() => sfx.neon(), 500); setTimeout(startMusic, 1300);
+  if (skin){ lightSign(true); show('#scrSalon'); }
+  else { lightSign(false); show('#scrSkin'); }
+}
+let introT;
+function chooseSkin(t){
+  skin = t; bare = mix(lighten(skin,.35), '#ffc6d6', .4);
+  nails.forEach(n => { clearLayer(n.px); clearLayer(n.gx); n.hasGlow = false; });
+  decos = []; history = []; particles = []; updBack();
+  if (!lightsOn) toggleLights();
+  sfx.pick(); lightSign(true); show('#scrSalon');
+  goTo(-1, true); drawAllThumbs();
+  clearTimeout(introT);
+  introT = setTimeout(() => { sfx.swoosh(); goTo(0); toast("Let's start with the pinky!"); }, 700);
+}
+function toggleLights(){
+  lightsOn = !lightsOn;
+  $('#stage').classList.toggle('dark', !lightsOn);
+  $('#lightsLbl').textContent = lightsOn ? 'Lights off' : 'Lights on';
+  $('#lightsBtn').classList.toggle('on', !lightsOn);
+  sfx.lights(!lightsOn); updStatus();
+}
+
+document.querySelectorAll('.pick-card').forEach(b => b.addEventListener('click', () => { initAudio(); choosePlayer(b.dataset.name); }));
+$('#changePlayer').addEventListener('click', () => { sfx.tap(); $('#sign').hidden = true; show('#scrPick'); });
+let newArmed = null;
+$('#newHand').addEventListener('click', e => {
+  initAudio();
+  const b = e.currentTarget;
+  if (!skin || newArmed){ clearTimeout(newArmed); newArmed = null; b.textContent = 'New hand'; b.classList.remove('pink'); sfx.tap(); lightSign(false); show('#scrSkin'); return; }
+  b.textContent = 'Tap again to start over'; b.classList.add('pink'); sfx.tap();
+  newArmed = setTimeout(() => { newArmed = null; b.textContent = 'New hand'; b.classList.remove('pink'); }, 3000);
+});
+$('#musicBtn').addEventListener('click', e => {
+  initAudio(); musicOn = !musicOn; e.currentTarget.classList.toggle('on', musicOn); e.currentTarget.setAttribute('aria-pressed', musicOn);
+  if (AC) musicG.gain.setTargetAtTime(musicOn ? .17 : 0, AC.currentTime, .1);
+  musicOn ? startMusic() : stopMusic();
+});
+$('#sfxBtn').addEventListener('click', e => {
+  initAudio(); sfxOn = !sfxOn; e.currentTarget.classList.toggle('on', sfxOn); e.currentTarget.setAttribute('aria-pressed', sfxOn);
+  if (AC) sfxG.gain.setTargetAtTime(sfxOn ? .85 : 0, AC.currentTime, .05);
+  if (sfxOn) sfx.tap();
+});
+document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
+  initAudio(); size = +b.dataset.size;
+  document.querySelectorAll('.seg button').forEach(x => x.classList.toggle('on', x === b));
+  sfx.tap(); updStatus();
+}));
+$('#spongeBtn').addEventListener('click', () => { initAudio(); setMode(mode === 'sponge' ? 'paint' : 'sponge'); if (mode === 'paint'){ document.querySelectorAll('.bottle').forEach(b => { if (b.querySelector('.lbl').textContent === polish.name) b.classList.add('sel'); }); } sfx.scrub(); });
+$('#backBtn').addEventListener('click', () => { initAudio(); undo(); });
+$('#lightsBtn').addEventListener('click', () => { initAudio(); toggleLights(); });
+document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
+  initAudio();
+  document.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-selected', x === t));
+  for (const k of ['polish','gems','stickers']) $('#tab-'+k).hidden = k !== t.dataset.tab;
+  sfx.tab();
+}));
+document.addEventListener('keydown', e => {
+  if (!running || ($('#picker').classList.contains('open') && !WIDE.matches)) return;
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z'){ e.preventDefault(); undo(); }
+  else if (e.key === 'ArrowRight' && !e.target.closest('input')) nextNail();
+  else if (e.key === 'ArrowLeft' && !e.target.closest('input')) prevNail();
+});
+$('#nextBtn').addEventListener('click', nextNail);
+$('#mPolish').addEventListener('click', () => openPicker('polish'));
+$('#mGems').addEventListener('click', () => openPicker('gems'));
+$('#mStk').addEventListener('click', () => openPicker('stickers'));
+$('#pickerClose').addEventListener('click', () => { sfx.tap(); closePicker(); });
+$('#pickerBack').addEventListener('click', closePicker);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closePicker(); });
+$('#prevBtn').addEventListener('click', prevNail);
+
+/* ---------- save picture ---------- */
+let downloads = null, lastBlob = null;
+if (window.claude && window.claude.use) window.claude.use('downloads').then(d => { downloads = d; }).catch(() => {});
+async function makePicture(){
+  try { await document.fonts.load('48px Pacifico'); await document.fonts.load('600 16px Fredoka'); } catch(_) {}
+  const HEAD = 140, c = document.createElement('canvas'); c.width = W*2; c.height = (H+HEAD)*2;
+  const x = c.getContext('2d'); x.scale(2,2);
+  const hg = x.createLinearGradient(0,0,0,HEAD); hg.addColorStop(0,'#4d1c6b'); hg.addColorStop(1,'#22082f');
+  x.fillStyle = hg; x.fillRect(0,0,W,HEAD);
+  const bc = ['#ffe45c','#ff8fd0','#7ff7ee'];
+  for (let i=0, bx=18; bx < W; bx += 30, i++){ x.fillStyle = bc[i%3]; x.beginPath(); x.arc(bx,13,4,0,TAU); x.arc(bx,HEAD-13,4,0,TAU); x.fill(); }
+  const t = `✨${player} Nail Salon✨`; let fs = 52;
+  x.font = `${fs}px Pacifico, cursive`; while (x.measureText(t).width > 540 && fs > 24){ fs -= 2; x.font = `${fs}px Pacifico, cursive`; }
+  x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#ffe3f3';
+  x.shadowColor = '#ff3d9a'; x.shadowBlur = 26; x.fillText(t, W/2, HEAD/2+2); x.shadowBlur = 10; x.fillText(t, W/2, HEAD/2+2); x.shadowBlur = 0;
+  x.save(); x.translate(0,HEAD); renderScene(x, camMatrix(camFor(-1)), 0, true); x.restore();
+  const date = new Date().toLocaleDateString(undefined, {month:'long', day:'numeric', year:'numeric'});
+  x.font = '600 16px Fredoka, sans-serif'; x.fillStyle = lightsOn ? 'rgba(61,20,82,.75)' : 'rgba(243,220,255,.8)';
+  x.fillText(`Designed by ${player} · ${date}`, W/2, HEAD+H-30);
+  return c;
+}
+$('#saveBtn').addEventListener('click', async () => {
+  initAudio(); sfx.chime();
+  const c = await makePicture();
+  $('#saveImg').src = c.toDataURL('image/png');
+  lastBlob = await new Promise(r => c.toBlob(r, 'image/png'));
+  $('#saveTitle').textContent = `Gorgeous, ${player}!`;
+  $('#dlBtn').hidden = !downloads;
+  $('#saveMsg').textContent = downloads ? '' : 'Press and hold the picture (or right-click it) to save it.';
+  $('#saveModal').hidden = false;
+});
+$('#dlBtn').addEventListener('click', async () => {
+  if (!downloads || !lastBlob) return;
+  try {
+    await downloads.save({filename: `${player.toLowerCase()}-nail-design.png`, data: lastBlob});
+    $('#saveMsg').textContent = 'Saved! Show it off.'; sfx.sparkle();
+  } catch (err) {
+    const code = err && err.code;
+    if (code === 'declined') $('#saveMsg').textContent = 'No problem. The picture was not saved.';
+    else if (code === 'rate_limited') $('#saveMsg').textContent = 'One moment, then try again.';
+    else { $('#saveMsg').textContent = 'Downloading isn’t available here. Press and hold the picture to save it.'; $('#dlBtn').hidden = true; }
+  }
+});
+$('#closeModal').addEventListener('click', () => { $('#saveModal').hidden = true; sfx.tap(); });
+$('#saveModal').addEventListener('click', e => { if (e.target.id === 'saveModal') $('#saveModal').hidden = true; });
+
+/* ---------- boot ---------- */
+drawBg(); buildPolish(); buildGems(); buildStickers(); buildSkins(); buildBulbs(); buildFingers(); updNav(); updMenu(); updStatus();
+})();
+</script>
+
+</body></html>
